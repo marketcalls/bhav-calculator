@@ -1,0 +1,2230 @@
+{
+ "source": "Live responses of zerodha.com/margin-calculator/SPAN captured on 2026-12-08 (evening IST). Zerodha was using the 2026-12-07 settlement SPAN file nsccl.20261207.s.",
+ "spanFile": "nsccl.20261207.s.zip",
+ "businessDate": "2026-12-07",
+ "tradeDate": "2026-12-08",
+ "referencePrices": {
+  "NIFTY": 23997.35,
+  "BANKNIFTY": 55703.9,
+  "RELIANCE": 1339.0,
+  "SOLARINDS": 19865.0,
+  "_note": "Underlying price Zerodha uses for short option exposure. Stocks: the CM bhavcopy close of the business date (in nse.db). Indices: a price Zerodha takes from somewhere else (not the SPAN file, which says NIFTY 25921.2); the app uses the SPAN file's underlying price for indices, so the test injects these values.",
+  "GAIL": 196.41,
+  "LUPIN": 2100.1,
+  "SBIN": 1129.8
+ },
+ "notes": "last = margin of the last leg on its own; total = the whole portfolio. netoptionvalue = premium receivable. spread is always 0. qty is in units and is already a lot multiple except roundlot/half50/half150, which Zerodha's server priced as sent (the browser rounds up to lots before sending). sbin_tie, gail_012, gail_120 and lupin are exact half rupee ties: Zerodha sums the scenario losses in floating point in leg order and rounds that float half up, so the leg order can move SPAN by 1 rupee (gail_012 vs gail_120).",
+ "cases": [
+  {
+   "name": "z1",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 158033,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 191820.39
+    },
+    "total": {
+     "span": 158033,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 191820.39
+    }
+   }
+  },
+  {
+   "name": "z2",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 7311.5,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 41098.89
+    }
+   }
+  },
+  {
+   "name": "shortcall",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 152668.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 22181.25,
+     "spread": 0,
+     "total": 183864.805
+    },
+    "total": {
+     "span": 152668.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 22181.25,
+     "spread": 0,
+     "total": 183864.805
+    }
+   }
+  },
+  {
+   "name": "calspread",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 157514,
+     "exposure": 34008.52,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 191522.52
+    },
+    "total": {
+     "span": 30835,
+     "exposure": 11336.173333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 42171.173333
+    }
+   }
+  },
+  {
+   "name": "relfut",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95185,
+     "exposure": 23523.5,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 118708.5
+    },
+    "total": {
+     "span": 95185,
+     "exposure": 23523.5,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 118708.5
+    }
+   }
+  },
+  {
+   "name": "strangle",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 27000.0,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 25000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 93371.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 4553.25,
+     "spread": 0,
+     "total": 124567.805
+    },
+    "total": {
+     "span": 95822.25,
+     "exposure": 62393.11,
+     "netoptionvalue": 7699.25,
+     "spread": 0,
+     "total": 158215.36
+    }
+   }
+  },
+  {
+   "name": "bnfut",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 30,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 180833,
+     "exposure": 38666.88,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 219499.88
+    },
+    "total": {
+     "span": 180833,
+     "exposure": 38666.88,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 219499.88
+    }
+   }
+  },
+  {
+   "name": "twolots",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 130,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 316065,
+     "exposure": 67574.78,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 383639.78
+    },
+    "total": {
+     "span": 316065,
+     "exposure": 67574.78,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 383639.78
+    }
+   }
+  },
+  {
+   "name": "bnshortcall",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 64000.0,
+     "qty": 30,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 188520.5,
+     "exposure": 33422.34,
+     "netoptionvalue": 38548.5,
+     "spread": 0,
+     "total": 221942.84
+    },
+    "total": {
+     "span": 188520.5,
+     "exposure": 33422.34,
+     "netoptionvalue": 38548.5,
+     "spread": 0,
+     "total": 221942.84
+    }
+   }
+  },
+  {
+   "name": "relshortcall",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1340.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95875,
+     "exposure": 23432.5,
+     "netoptionvalue": 16775,
+     "spread": 0,
+     "total": 119307.5
+    },
+    "total": {
+     "span": 95875,
+     "exposure": 23432.5,
+     "netoptionvalue": 16775,
+     "spread": 0,
+     "total": 119307.5
+    }
+   }
+  },
+  {
+   "name": "longcall75",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 27200.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    }
+   }
+  },
+  {
+   "name": "mixednov",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 152668.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 22181.25,
+     "spread": 0,
+     "total": 183864.805
+    },
+    "total": {
+     "span": 152667.75,
+     "exposure": 31196.555,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 183864.305
+    }
+   }
+  },
+  {
+   "name": "roundlot",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 70,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 170189,
+     "exposure": 36386.42,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 206575.41999999998
+    },
+    "total": {
+     "span": 170189,
+     "exposure": 36386.42,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 206575.41999999998
+    }
+   }
+  },
+  {
+   "name": "adanifut",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "ADANIENSOL26DEC",
+     "symbol": "ADANIENSOL",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 675,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 199773,
+     "exposure": 168106.725,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 367879.725
+    },
+    "total": {
+     "span": 199773,
+     "exposure": 168106.725,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 367879.725
+    }
+   }
+  },
+  {
+   "name": "rel1500",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1500.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 40310,
+     "exposure": 23432.5,
+     "netoptionvalue": 1200,
+     "spread": 0,
+     "total": 63742.5
+    },
+    "total": {
+     "span": 40310,
+     "exposure": 23432.5,
+     "netoptionvalue": 1200,
+     "spread": 0,
+     "total": 63742.5
+    }
+   }
+  },
+  {
+   "name": "rel1600",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1600.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 23265,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 46697.5
+    },
+    "total": {
+     "span": 23265,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 46697.5
+    }
+   }
+  },
+  {
+   "name": "rel1100p",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 1100.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 24310,
+     "exposure": 23432.5,
+     "netoptionvalue": 275,
+     "spread": 0,
+     "total": 47742.5
+    },
+    "total": {
+     "span": 24310,
+     "exposure": 23432.5,
+     "netoptionvalue": 275,
+     "spread": 0,
+     "total": 47742.5
+    }
+   }
+  },
+  {
+   "name": "rel1800",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1800.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 3400,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 38548.75
+    },
+    "total": {
+     "span": 3400,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 38548.75
+    }
+   }
+  },
+  {
+   "name": "rel900p",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 900.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 935,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 36083.75
+    },
+    "total": {
+     "span": 935,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 36083.75
+    }
+   }
+  },
+  {
+   "name": "rel1760",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1740.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 7000,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 30432.5
+    },
+    "total": {
+     "span": 7000,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 30432.5
+    }
+   }
+  },
+  {
+   "name": "rel1750",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1750.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 6265,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 41413.75
+    },
+    "total": {
+     "span": 6265,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 41413.75
+    }
+   }
+  },
+  {
+   "name": "rel1760b",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1760.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 5585,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 40733.75
+    },
+    "total": {
+     "span": 5585,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 40733.75
+    }
+   }
+  },
+  {
+   "name": "rel940p",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 940.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 2780,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 26212.5
+    },
+    "total": {
+     "span": 2780,
+     "exposure": 23432.5,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 26212.5
+    }
+   }
+  },
+  {
+   "name": "rel920p",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 920.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 1675,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 36823.75
+    },
+    "total": {
+     "span": 1675,
+     "exposure": 35148.75,
+     "netoptionvalue": 25,
+     "spread": 0,
+     "total": 36823.75
+    }
+   }
+  },
+  {
+   "name": "solar_sc2",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "SOLARINDS26DEC",
+     "symbol": "SOLARINDS",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 19750.0,
+     "qty": 25,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 98346.5,
+     "exposure": 17381.875,
+     "netoptionvalue": 17952.5,
+     "spread": 0,
+     "total": 115728.375
+    },
+    "total": {
+     "span": 98346.5,
+     "exposure": 17381.875,
+     "netoptionvalue": 17952.5,
+     "spread": 0,
+     "total": 115728.375
+    }
+   }
+  },
+  {
+   "name": "cal_unequal",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 130,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 157514,
+     "exposure": 34008.52,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 191522.52
+    },
+    "total": {
+     "span": 187119,
+     "exposure": 45123.563333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 232242.563333
+    }
+   }
+  },
+  {
+   "name": "cal_three",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27FEB",
+     "symbol": "NIFTY",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 158454,
+     "exposure": 34201.57,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 192655.57
+    },
+    "total": {
+     "span": 189289,
+     "exposure": 45602.093333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 234891.093333
+    }
+   }
+  },
+  {
+   "name": "cal_withopt",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 152668.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 22181.25,
+     "spread": 0,
+     "total": 183864.805
+    },
+    "total": {
+     "span": 168158.1735,
+     "exposure": 42532.728333,
+     "netoptionvalue": 22181.25,
+     "spread": 0,
+     "total": 210690.901833
+    }
+   }
+  },
+  {
+   "name": "cal_rev",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 130,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 317821,
+     "exposure": 68017.04,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 385838.04
+    },
+    "total": {
+     "span": 189754,
+     "exposure": 45344.693333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 235098.693333
+    }
+   }
+  },
+  {
+   "name": "cal_rel",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 500,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "RELIANCE27JAN",
+     "symbol": "RELIANCE",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95710,
+     "exposure": 23668.75,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 119378.75
+    },
+    "total": {
+     "span": 15525,
+     "exposure": 7889.583333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 23414.583333
+    }
+   }
+  },
+  {
+   "name": "cal_ldlf_sj",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27FEB",
+     "symbol": "NIFTY",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 159859,
+     "exposure": 34201.57,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 194060.57
+    },
+    "total": {
+     "span": 188946,
+     "exposure": 45602.093333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 234548.093333
+    }
+   }
+  },
+  {
+   "name": "cal_sd_lj_lf",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 130,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27FEB",
+     "symbol": "NIFTY",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 195,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 479577,
+     "exposure": 102604.71,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 582181.71
+    },
+    "total": {
+     "span": 382353,
+     "exposure": 91204.186667,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 473557.186667
+    }
+   }
+  },
+  {
+   "name": "same_side",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 158911,
+     "exposure": 34008.52,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 192919.52
+    },
+    "total": {
+     "span": 316943,
+     "exposure": 67795.91,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 384738.91000000003
+    }
+   }
+  },
+  {
+   "name": "sd_lj2_lf",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 130,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27FEB",
+     "symbol": "NIFTY",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 159859,
+     "exposure": 34201.57,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 194060.57
+    },
+    "total": {
+     "span": 349613,
+     "exposure": 79610.613333,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 429223.613333
+    }
+   }
+  },
+  {
+   "name": "ld2_sj_sf",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 195,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27JAN",
+     "symbol": "NIFTY",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY27FEB",
+     "symbol": "NIFTY",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 158454,
+     "exposure": 34201.57,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 192655.57
+    },
+    "total": {
+     "span": 215258,
+     "exposure": 56588.436667,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 271846.436667
+    }
+   }
+  },
+  {
+   "name": "half150",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 150,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 364691,
+     "exposure": 77970.9,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 442661.9
+    },
+    "total": {
+     "span": 364691,
+     "exposure": 77970.9,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 442661.9
+    }
+   }
+  },
+  {
+   "name": "half50",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 50,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 121564,
+     "exposure": 25990.3,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 147554.3
+    },
+    "total": {
+     "span": 121564,
+     "exposure": 25990.3,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 147554.3
+    }
+   }
+  },
+  {
+   "name": "multi_fut",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95185,
+     "exposure": 23523.5,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 118708.5
+    },
+    "total": {
+     "span": 253218,
+     "exposure": 57310.89,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 310528.89
+    }
+   }
+  },
+  {
+   "name": "nov_mix",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 60000.0,
+     "qty": 30,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 147189.75,
+     "exposure": 31196.555,
+     "netoptionvalue": 16702.75,
+     "spread": 0,
+     "total": 178386.305
+    }
+   }
+  },
+  {
+   "name": "weekly_sc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D15",
+     "symbol": "NIFTY",
+     "expiry": "20261215",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 149754.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 11768.25,
+     "spread": 0,
+     "total": 180950.805
+    },
+    "total": {
+     "span": 149754.25,
+     "exposure": 31196.555,
+     "netoptionvalue": 11768.25,
+     "spread": 0,
+     "total": 180950.805
+    }
+   }
+  },
+  {
+   "name": "fut_put26200_relsc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 26200.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1340.0,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95875,
+     "exposure": 23432.5,
+     "netoptionvalue": 16775,
+     "spread": 0,
+     "total": 119307.5
+    },
+    "total": {
+     "span": 90404.25,
+     "exposure": 57219.89,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 147624.14
+    }
+   }
+  },
+  {
+   "name": "fut_put28000",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 28000.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 0,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 33787.39
+    }
+   }
+  },
+  {
+   "name": "two_long_only",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 27200.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 60000.0,
+     "qty": 30,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    }
+   }
+  },
+  {
+   "name": "nifty_fut_bn_lc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 60000.0,
+     "qty": 30,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 152554.5,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 186341.89
+    }
+   }
+  },
+  {
+   "name": "bnfut_nlc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "BANKNIFTY26DEC",
+     "symbol": "BANKNIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 30,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 27200.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 180833,
+     "exposure": 38666.88,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 219499.88
+    }
+   }
+  },
+  {
+   "name": "relsc_nlp",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 1340.0,
+     "qty": 500,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 95875,
+     "exposure": 23432.5,
+     "netoptionvalue": 16775,
+     "spread": 0,
+     "total": 119307.5
+    }
+   }
+  },
+  {
+   "name": "lc_lp_same",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 27200.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "RELIANCE26DEC",
+     "symbol": "RELIANCE",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 95185,
+     "exposure": 23523.5,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 118708.5
+    },
+    "total": {
+     "span": 87191.75,
+     "exposure": 23523.5,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 110715.25
+    }
+   }
+  },
+  {
+   "name": "expday_sc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D08",
+     "symbol": "NIFTY",
+     "expiry": "20261208",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 150448.75,
+     "exposure": 62393.11,
+     "netoptionvalue": 2739.75,
+     "spread": 0,
+     "total": 212841.86
+    },
+    "total": {
+     "span": 150448.75,
+     "exposure": 62393.11,
+     "netoptionvalue": 2739.75,
+     "spread": 0,
+     "total": 212841.86
+    }
+   }
+  },
+  {
+   "name": "expday_lc",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D08",
+     "symbol": "NIFTY",
+     "expiry": "20261208",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 156644,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 190431.39
+    },
+    "total": {
+     "span": 156644.25,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 190431.64
+    }
+   }
+  },
+  {
+   "name": "expday_sc_lf",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D08",
+     "symbol": "NIFTY",
+     "expiry": "20261208",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "NIFTY26DEC",
+     "symbol": "NIFTY",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 158033,
+     "exposure": 33787.39,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 191820.39
+    },
+    "total": {
+     "span": 308481.75,
+     "exposure": 96180.5,
+     "netoptionvalue": 2739.75,
+     "spread": 0,
+     "total": 404662.25
+    }
+   }
+  },
+  {
+   "name": "expday_two",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D08",
+     "symbol": "NIFTY",
+     "expiry": "20261208",
+     "optionType": "CE",
+     "strike": 26000.0,
+     "qty": 65,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "NIFTY26D08",
+     "symbol": "NIFTY",
+     "expiry": "20261208",
+     "optionType": "CE",
+     "strike": 26200.0,
+     "qty": 65,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 12177.75,
+     "exposure": 62393.11,
+     "netoptionvalue": 2180.75,
+     "spread": 0,
+     "total": 74570.86
+    }
+   }
+  },
+  {
+   "name": "sbin_tie",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "SBIN27JAN",
+     "symbol": "SBIN",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 750,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 121837,
+     "exposure": 29904,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 151741
+    },
+    "total": {
+     "span": 121837,
+     "exposure": 29904,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 151741
+    }
+   }
+  },
+  {
+   "name": "gail_012",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "GAIL26DEC",
+     "symbol": "GAIL",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 3550,
+     "trade": "buy"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "GAIL26DEC",
+     "symbol": "GAIL",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 182.5,
+     "qty": 3550,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "GAIL27JAN",
+     "symbol": "GAIL",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 35500,
+     "trade": "sell"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 996840,
+     "exposure": 245468.3,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 1242308.3
+    },
+    "total": {
+     "span": 1050817.25,
+     "exposure": 253507.689167,
+     "netoptionvalue": 54386,
+     "spread": 0,
+     "total": 1304324.939167
+    }
+   }
+  },
+  {
+   "name": "gail_120",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "GAIL26DEC",
+     "symbol": "GAIL",
+     "expiry": "20261229",
+     "optionType": "CE",
+     "strike": 182.5,
+     "qty": 3550,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "GAIL27JAN",
+     "symbol": "GAIL",
+     "expiry": "20270125",
+     "optionType": null,
+     "strike": null,
+     "qty": 35500,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "GAIL26DEC",
+     "symbol": "GAIL",
+     "expiry": "20261229",
+     "optionType": null,
+     "strike": null,
+     "qty": 3550,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 99720,
+     "exposure": 24397.73,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 124117.73
+    },
+    "total": {
+     "span": 1050818.25,
+     "exposure": 253507.689167,
+     "netoptionvalue": 54386,
+     "spread": 0,
+     "total": 1304325.939167
+    }
+   }
+  },
+  {
+   "name": "lupin",
+   "legs": [
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "LUPIN26DEC",
+     "symbol": "LUPIN",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 2440.0,
+     "qty": 425,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "FUT",
+     "scrip": "LUPIN27FEB",
+     "symbol": "LUPIN",
+     "expiry": "20270223",
+     "optionType": null,
+     "strike": null,
+     "qty": 1275,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "LUPIN26DEC",
+     "symbol": "LUPIN",
+     "expiry": "20261229",
+     "optionType": "PE",
+     "strike": 1900.0,
+     "qty": 425,
+     "trade": "sell"
+    },
+    {
+     "exchange": "NFO",
+     "product": "OPT",
+     "scrip": "LUPIN27FEB",
+     "symbol": "LUPIN",
+     "expiry": "20270223",
+     "optionType": "PE",
+     "strike": 1960.0,
+     "qty": 425,
+     "trade": "buy"
+    }
+   ],
+   "zerodha": {
+    "last": {
+     "span": 0,
+     "exposure": 0,
+     "netoptionvalue": 0,
+     "spread": 0,
+     "total": 0
+    },
+    "total": {
+     "span": 447099.33,
+     "exposure": 158198.6,
+     "netoptionvalue": 131329.25,
+     "spread": 0,
+     "total": 605297.93
+    }
+   }
+  }
+ ]
+}

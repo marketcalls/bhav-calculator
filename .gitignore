@@ -1,0 +1,9 @@
+node_modules
+dist
+data
+src-tauri/target
+src-tauri/gen/schemas
+*.log
+
+# NSE sample files used by the SPAN tests (download them, see README)
+samples

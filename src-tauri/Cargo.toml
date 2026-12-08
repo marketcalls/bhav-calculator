@@ -1,0 +1,56 @@
+[package]
+name = "bhav-downloader"
+version = "0.1.0"
+description = "Downloads NSE equity bhavcopies and stores stock prices in SQLite"
+edition = "2024"
+rust-version = "1.94"
+
+[lib]
+name = "bhav_downloader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-dialog = "2.9.0"
+quick-xml = "0.42.0"
+anyhow = "1.0.105"
+csv = "1.4.0"
+chrono = { version = "0.4.45", features = ["serde"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+tokio = { version = "1.54.1", features = ["time", "sync", "macros"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["cookies", "gzip", "http2", "native-tls", "system-proxy"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+# Reading a SPAN file (unzip and XML) is far slower without optimisation;
+# optimising these dependencies keeps loads quick in debug builds too.
+[profile.dev.package.quick-xml]
+opt-level = 3
+
+[profile.dev.package.memchr]
+opt-level = 3
+
+[profile.dev.package.zip]
+opt-level = 3
+
+[profile.dev.package.flate2]
+opt-level = 3
+
+[profile.dev.package.zlib-rs]
+opt-level = 3
+
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+
+[profile.dev.package.crc32fast]
+opt-level = 3
